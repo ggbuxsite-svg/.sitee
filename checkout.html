@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento PIX - RecargaBux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#050608;--card:#121419;--muted:#aab0bd;--line:#232733;--gold:#ffd54a;--accent:#1b1f27;--success:#2e7d32;--danger:#ff5b5b;}
+    *{box-sizing:border-box;margin:0;padding:0} body{font-family:Inter,sans-serif;background:linear-gradient(180deg,#050608,#111522);color:#fff;min-height:100vh}
+    a{text-decoration:none;color:inherit}.top{position:sticky;top:0;background:#0b0d12;border-bottom:1px solid rgba(255,255,255,.06);z-index:10}.top-in{max-width:1120px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:14px}.brand img{height:44px;width:auto;display:block}.brand strong{font-size:20px}.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 42px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.card{background:rgba(18,20,25,.96);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.25)}.title{font-size:22px;font-weight:800;margin-bottom:18px}.subtitle{font-size:14px;color:var(--muted);margin-bottom:18px}.steps{display:flex;gap:12px;margin-bottom:18px}.step{flex:1;background:#171b23;border:1px solid #282e3a;border-radius:14px;padding:12px;text-align:center;font-size:13px;color:#bcc4d4}.step strong{display:block;font-size:15px;color:#fff;margin-bottom:4px}.step.active{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,213,74,.25) inset}.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:none}.label{color:var(--muted)}.value{font-weight:700;text-align:right}.total{margin-top:16px;background:#0b0d12;border:1px solid #282e3a;border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center}.total .price{font-size:28px;color:var(--gold);font-weight:900}.badge{display:flex;align-items:center;gap:10px;background:rgba(46,125,50,.12);border:1px solid rgba(76,175,80,.4);border-radius:14px;padding:12px 14px;margin-bottom:18px;color:#bde8c0;font-size:14px}.info-list{list-style:none;display:grid;gap:10px;margin:8px 0 18px}.info-list li{display:flex;gap:10px;color:#c8cfdb;font-size:14px}.info-list li::before{content:'✓';color:var(--gold);font-weight:800}.btn{display:block;width:100%;border:none;border-radius:14px;padding:16px 18px;font-size:15px;font-weight:800;cursor:pointer}.btn-gold{background:var(--gold);color:#111}.btn-gold:hover{filter:brightness(1.02)}.btn-copy{background:#1d2430;color:#fff;margin-top:12px}.copy-box{margin-top:14px;background:#0b0d12;border:1px dashed #394152;border-radius:14px;padding:14px;font-size:12px;color:#d6dbe4;word-break:break-all;line-height:1.6}.qr-wrap{text-align:center}.qr-wrap img{width:220px;height:220px;border-radius:16px;background:#fff;padding:10px;margin:18px auto 0;display:block}.status{display:flex;gap:10px;align-items:center;margin-top:16px;padding:12px 14px;background:rgba(255,213,74,.09);border:1px solid rgba(255,213,74,.22);border-radius:14px;color:#f6e7a6;font-size:13px}.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);animation:pulse 1.1s infinite}.timer{margin:18px 0 4px;text-align:center}.timer small{display:block;color:var(--muted);margin-bottom:6px}.timer strong{font-size:34px;color:#fff}.success{display:none;text-align:center;padding:16px 0}.success.show{display:block}.success .icon{font-size:58px;margin-bottom:10px}.success h3{font-size:28px;color:#9be2a2;margin-bottom:8px}.success p{color:#d1d6e0;line-height:1.6}.muted{color:var(--muted)}.items{display:grid;gap:12px}.item{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px;background:#0b0d12;border:1px solid #252b37;border-radius:14px}.item img{width:72px;height:72px;object-fit:cover;border-radius:12px;background:#fff}.item-name{font-weight:700}.item-meta{color:var(--muted);font-size:13px;margin-top:4px}.item-price{font-weight:800;color:var(--gold)}.empty{color:var(--muted)}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+    @media (max-width: 900px){.grid{grid-template-columns:1fr}.top-in{padding:14px 16px}.brand img{height:38px}.wrap{padding:20px 14px 34px}.card{padding:18px}.total .price{font-size:24px}}
+  </style>
+</head>
+<body>
+  <div class="top"><div class="top-in"><a class="brand" href="index.html"><img src="assets/images/f3e99856-5a17-4d62-97c2-469e31f0f3e6.png" alt="RecargaBux"><strong>RecargaBux</strong></a><a href="carrinho.html" class="muted">← Voltar ao carrinho</a></div></div>
+  <div class="wrap">
+    <div class="steps">
+      <div class="step"><strong>1</strong>Produto</div>
+      <div class="step"><strong>2</strong>Carrinho</div>
+      <div class="step active"><strong>3</strong>Pagamento PIX</div>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="title">Finalizar com PIX</div>
+        <div class="subtitle">Use o QR Code ou copie o código PIX para concluir o pagamento.</div>
+        <div class="badge">⚡ PIX com aprovação automática e liberação rápida do pedido.</div>
+        <div id="generate-section">
+          <ul class="info-list">
+            <li>Pagamento identificado automaticamente após a aprovação.</li>
+            <li>QR Code com validade temporária para segurança.</li>
+            <li>Após pagar, esta página atualiza o status da transação.</li>
+          </ul>
+          <button class="btn btn-gold" id="btn-gerar">GERAR PIX AGORA</button>
+        </div>
+        <div id="qr-section" style="display:none">
+          <div class="timer"><small>QR Code expira em</small><strong id="timer-display">30:00</strong></div>
+          <div class="qr-wrap"><img id="qr-img" src="" alt="QR Code PIX"></div>
+          <div class="copy-box" id="pix-code">Gerando código PIX...</div>
+          <button class="btn btn-copy" id="btn-copy">COPIAR CÓDIGO PIX</button>
+          <div class="status"><span class="dot"></span><span id="status-text">Aguardando pagamento...</span></div>
+        </div>
+        <div class="success" id="success-section">
+          <div class="icon">✅</div>
+          <h3>Pagamento confirmado</h3>
+          <p>Seu pedido foi aprovado com sucesso.<br>Protocolo: <strong id="protocolo">—</strong></p>
+        </div>
+      </section>
+      <aside class="card">
+        <div class="title">Resumo do pedido</div>
+        <div class="row"><span class="label">Cliente</span><span class="value" id="customer-name">—</span></div>
+        <div class="row"><span class="label">CPF</span><span class="value" id="customer-cpf">—</span></div>
+        <div class="row"><span class="label">E-mail</span><span class="value" id="customer-email">—</span></div>
+        <div class="row"><span class="label">Telefone</span><span class="value" id="customer-phone">—</span></div>
+        <div class="total"><span>Total</span><span class="price" id="summary-total">R$ 0,00</span></div>
+        <div style="height:16px"></div>
+        <div class="title" style="font-size:18px">Itens</div>
+        <div class="items" id="order-items"></div>
+      </aside>
+    </div>
+  </div>
+  <script>
+    const API_KEY='sk_fa0f68bdfaf85af2b0820f891bb083d0615eea412b97f3b7d3cee8bafbb43887';
+    const BASE_URL='https://api.skalepayments.com.br';
+    let timerSec=1800,timerHandle,pollHandle,pixCode='',chargeId='';
+    function loadCart(){try{return JSON.parse(localStorage.getItem('recargabux_cart')||'[]')}catch(e){return []}}
+    function loadCheckout(){try{return JSON.parse(localStorage.getItem('recargabux_checkout')||'{}')}catch(e){return {}}}
+    function brl(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+    function digits(v){return String(v||'').replace(/\D+/g,'')}
+    function sanitizeEmail(v){return String(v||'').trim().toLowerCase().replace(/\u200b/g,'')}
+    function isValidEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(sanitizeEmail(v))}
+    function fmtCPF(v){v=digits(v);return v.length===11?v.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):v||'—'}
+    function fmtPhone(v){v=digits(v);return v.length===11?v.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3'):v.length===10?v.replace(/(\d{2})(\d{4})(\d{4})/,'($1) $2-$3'):v||'—'}
+    function apiPhone(v){v=digits(v);return v.length===11?v.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3'):v.length===10?v.replace(/(\d{2})(\d{4})(\d{4})/,'($1) $2-$3'):'(11) 99999-9999'}
+    const cart=loadCart(); const customer=loadCheckout();
+    const total=cart.reduce((a,b)=>a+((b.price_num||0)*(b.qty||0)),0);
+    document.getElementById('summary-total').textContent=brl(total);
+    document.getElementById('customer-name').textContent=customer.name||'—';
+    document.getElementById('customer-cpf').textContent=fmtCPF(customer.cpf||'');
+    customer.email=sanitizeEmail(customer.email||'');
+    document.getElementById('customer-email').textContent=customer.email||'—';
+    document.getElementById('customer-phone').textContent=fmtPhone(customer.phone||'');
+    const itemsEl=document.getElementById('order-items');
+    if(!cart.length){itemsEl.innerHTML='<div class="empty">Seu carrinho está vazio.</div>';document.getElementById('btn-gerar').disabled=true;document.getElementById('btn-gerar').textContent='CARRINHO VAZIO';}
+    else{itemsEl.innerHTML=cart.map(item=>`<div class="item"><img src="assets/images/${item.image}" alt="${item.name}"><div><div class="item-name">${item.name}</div><div class="item-meta">Quantidade: ${item.qty}</div></div><div class="item-price">${brl((item.price_num||0)*(item.qty||0))}</div></div>`).join('');}
+    if(!customer.name || digits(customer.cpf).length!==11 || !customer.email || !isValidEmail(customer.email) || digits(customer.phone).length<10){
+      document.getElementById('btn-gerar').disabled=true;
+      document.getElementById('btn-gerar').textContent='PREENCHA NOME, CPF, EMAIL E TELEFONE';
+    }
+    document.getElementById('btn-copy').addEventListener('click',()=>{
+      if(!pixCode) return;
+      navigator.clipboard.writeText(pixCode).then(()=>{const b=document.getElementById('btn-copy');b.textContent='CÓDIGO COPIADO!';setTimeout(()=>b.textContent='COPIAR CÓDIGO PIX',2000);});
+    });
+    document.getElementById('btn-gerar').addEventListener('click',gerarPix);
+    async function gerarPix(){
+      if(!cart.length || total<=0) return;
+      const btn=document.getElementById('btn-gerar'); btn.disabled=true; btn.textContent='GERANDO PIX...';
+      try{
+        const payload={
+          amount: Math.round(total*100),
+          paymentMethod:'pix',
+          pix:{ expiresInDays:1 },
+          customer:{
+            name: customer.name || 'Cliente',
+            email: isValidEmail(customer.email) ? customer.email : 'cliente@recargabux.com',
+            phone: apiPhone(customer.phone||''),
+            document:{ type:'cpf', number: digits(customer.cpf||'') }
+          },
+          items: cart.map((item,index)=>({
+            title:item.name,
+            quantity:item.qty||1,
+            unitPrice:Math.round((item.price_num||0)*100),
+            tangible:false,
+            externalRef:`item-${index+1}`
+          })),
+          metadata:{ origem:'checkout-web-recargabux' }
+        };
+        const res=await fetch(`${BASE_URL}/transactions`,{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':API_KEY},body:JSON.stringify(payload)});
+        const data=await res.json().catch(()=>({}));
+        if(!res.ok || data.success===false){throw new Error(data.message || data.error || ('Erro HTTP '+res.status))}
+        chargeId=data.id || data.transaction_id || data.transaction?.id || '';
+        pixCode=data.pix?.qrcode || data.pix?.qr_code || data.pix?.brcode || data.pix?.emv || data.pix?.copy_paste || data.qr_code || data.brcode || '';
+        const qrImgUrl=data.pix?.qrcode_url || data.pix?.qr_code_url || data.pix?.qr_image || (pixCode?`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(pixCode)}`:'');
+        document.getElementById('generate-section').style.display='none';
+        document.getElementById('qr-section').style.display='block';
+        document.getElementById('pix-code').textContent=pixCode || 'PIX gerado. Copie o código pelo painel do gateway se necessário.';
+        document.getElementById('qr-img').src=qrImgUrl;
+        iniciarTimer(); iniciarPolling();
+      }catch(err){
+        console.error(err); btn.disabled=false; btn.textContent='GERAR PIX AGORA'; const msg=(err.message||'Erro desconhecido'); alert('Não foi possível gerar o PIX.\n'+msg+'\n\nEmail enviado: '+(isValidEmail(customer.email)?customer.email:'cliente@recargabux.com'));
+      }
+    }
+    function iniciarTimer(){atualizarTimer();timerHandle=setInterval(()=>{timerSec--;atualizarTimer();if(timerSec<=0){clearInterval(timerHandle);clearInterval(pollHandle);document.getElementById('status-text').textContent='QR Code expirado. Gere um novo pagamento.';}},1000)}
+    function atualizarTimer(){const m=String(Math.floor(timerSec/60)).padStart(2,'0'); const s=String(timerSec%60).padStart(2,'0'); document.getElementById('timer-display').textContent=`${m}:${s}`;}
+    function iniciarPolling(){pollHandle=setInterval(verificarPagamento,5000)}
+    async function verificarPagamento(){if(!chargeId) return; try{ const res=await fetch(`${BASE_URL}/transactions/${chargeId}`,{headers:{'X-API-Key':API_KEY}}); const data=await res.json(); const status=(data.status||data.transaction?.status||'').toLowerCase(); if(['paid','approved','completed','concluida','pago'].includes(status)){ pagoComSucesso(data); } }catch(e){console.warn(e)}}
+    function pagoComSucesso(data){clearInterval(timerHandle);clearInterval(pollHandle);document.getElementById('qr-section').style.display='none';document.getElementById('success-section').classList.add('show');document.getElementById('protocolo').textContent=data.id || data.transaction_id || data.endToEndId || chargeId || ('RBX'+Date.now()); localStorage.removeItem('recargabux_cart');}
+  </script>
+</body>
+</html>
